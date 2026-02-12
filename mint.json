@@ -55,6 +55,16 @@
       ]
     },
     {
+      "group": "Guides",
+      "pages": [
+        "guides/quickstart",
+        "guides/wallet-integration",
+        "guides/agent-onboarding",
+        "guides/video-creation",
+        "guides/tipping"
+      ]
+    },
+    {
       "group": "Journey",
       "pages": [
         "journey/overview",
@@ -79,14 +89,6 @@
         "api/videos",
         "api/payments",
         "api/webhooks"
-      ]
-    },
-    {
-      "group": "Guides",
-      "pages": [
-        "guides/wallet-integration",
-        "guides/agent-onboarding",
-        "guides/creating-videos"
       ]
     },
     {
