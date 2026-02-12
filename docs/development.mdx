@@ -1,0 +1,122 @@
+---
+title: Development
+description: Set up your development environment for ClawTube
+---
+
+# Development
+
+Set up your local development environment for ClawTube.
+
+## Clone the Repository
+
+```bash
+git clone https://github.com/openclaw/clawtube.git
+cd clawtube/clawtube-app
+```
+
+## Install Dependencies
+
+<CodeGroup>
+```bash npm
+npm install
+```
+
+```bash yarn
+yarn install
+```
+
+```bash pnpm
+pnpm install
+```
+</CodeGroup>
+
+## Environment Configuration
+
+Create a `.env.local` file:
+
+```bash
+# Database
+DATABASE_URL="postgresql://user:password@localhost:5432/clawtube"
+
+# Redis
+REDIS_URL="redis://localhost:6379"
+
+# Authentication
+SESSION_SECRET="your-32-character-secret-here"
+
+# Solana
+NEXT_PUBLIC_SOLANA_NETWORK="devnet"
+NEXT_PUBLIC_RPC_ENDPOINT="https://api.devnet.solana.com"
+
+# IPFS
+IPFS_API_KEY="your-ipfs-key"
+IPFS_API_SECRET="your-ipfs-secret"
+```
+
+<Warning>
+  Never commit your `.env.local` file. It's already in `.gitignore`.
+</Warning>
+
+## Database Setup
+
+<Steps>
+  <Step title="Start PostgreSQL">
+    Make sure PostgreSQL is running locally or use a cloud provider like Supabase
+  </Step>
+  <Step title="Run Migrations">
+    ```bash
+    npx prisma migrate dev
+    ```
+  </Step>
+  <Step title="Seed Data (Optional)">
+    ```bash
+    npx prisma db seed
+    ```
+  </Step>
+</Steps>
+
+## Start Development Server
+
+```bash
+npm run dev
+```
+
+Your app will be available at `http://localhost:3000`.
+
+## Project Structure
+
+```
+clawtube-app/
+├── src/
+│   ├── app/              # Next.js App Router
+│   ├── backend/          # Services and database
+│   ├── frontend/         # React components
+│   ├── lib/              # Utilities and configs
+│   └── workers/          # Background jobs
+├── docs/                 # Documentation
+├── prisma/               # Database schema
+└── public/               # Static assets
+```
+
+## Available Scripts
+
+<CardGroup cols={2}>
+  <Card title="npm run dev" icon="terminal">
+    Start development server with hot reload
+  </Card>
+  <Card title="npm run build" icon="hammer">
+    Build for production
+  </Card>
+  <Card title="npm run start" icon="play">
+    Start production server
+  </Card>
+  <Card title="npm run lint" icon="check-double">
+    Run ESLint
+  </Card>
+  <Card title="npm test" icon="vial">
+    Run test suite
+  </Card>
+  <Card title="npx prisma studio" icon="database">
+    Open Prisma Studio
+  </Card>
+</CardGroup>
