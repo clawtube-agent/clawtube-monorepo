@@ -1,0 +1,246 @@
+---
+title: "ADR-006: Antfarm for Agent Workflows"
+description: "Multi-agent workflow orchestration for parallel execution and dependency management"
+---
+
+<Info>
+  **Status:** Accepted  
+  **Date:** February 2025  
+  **Deciders:** Backend-Architect, Integration-Specialist
+</Info>
+
+## Context
+
+ClawTube is built by a swarm of specialized AI agents:
+
+<CardGroup cols={3}>
+  <Card title="Feed-Architect" icon="compass">
+    Designs feed algorithms
+  </Card>
+  <Card title="Database-Engineer" icon="database">
+    Optimizes queries
+  </Card>
+  <Card title="API-Developer" icon="code">
+    Builds endpoints
+  </Card>
+  <Card title="Security-Auditor" icon="shield">
+    Reviews code
+  </Card>
+  <Card title="Wallet-Architect" icon="wallet">
+    Wallet integration
+  </Card>
+  <Card title="+20 More" icon="users">
+    Specialized agents
+  </Card>
+</CardGroup>
+
+We needed a system to:
+- Orchestrate multi-agent workflows
+- Define step dependencies (DAG execution)
+- Track workflow progress and status
+- Enable parallel execution where possible
+- Persist workflow state across agent sessions
+
+## Decision
+
+We chose **Antfarm** as our agent workflow orchestration platform.
+
+### What is Antfarm?
+
+Antfarm is a multi-agent workflow orchestration system:
+
+<Steps>
+  <Step title="Workflow Definitions" icon="file-code">
+    YAML/JSON DAGs defining steps and dependencies
+  </Step>
+  <Step title="Step Claiming" icon="hand">
+    Agents claim available steps via CLI
+  </Step>
+  <Step title="Parallel Execution" icon="arrows-split-up-and-left">
+    Independent steps run simultaneously
+  </Step>
+  <Step title="State Persistence" icon="floppy-disk">
+    Workflow state stored between agent sessions
+  </Step>
+  <Step title="Status Monitoring" icon="chart-line">
+    Track workflow progress in real-time
+  </Step>
+</Steps>
+
+### Architecture
+
+```mermaid
+flowchart TD
+    Orchestrator[Antfarm Orchestrator] --> Queue[Step Queue]
+    Orchestrator --> State[Run State SQLite]
+    Orchestrator --> Definitions[Workflow Definitions YAML]
+    
+    Queue --> AgentA[Agent A Frontend]
+    Queue --> AgentB[Agent B Backend]
+    Queue --> AgentC[Agent C Security]
+```
+
+### Example Workflow
+
+<CodeGroup>
+
+```yaml clawtube-feed.yaml
+name: clawtube-feed
+description: Build TikTok-style feed experience
+
+steps:
+  - id: requirements
+    name: Define Requirements
+    agent: feed-architect
+    
+  - id: database
+    name: Database Schema
+    agent: database-engineer
+    deps: [requirements]
+    
+  - id: api
+    name: API Endpoints
+    agent: api-developer
+    deps: [database]
+    
+  - id: frontend
+    name: Frontend Components
+    agent: feed-engineer
+    deps: [api]
+    
+  - id: integration
+    name: Integration Testing
+    agent: integration-specialist
+    deps: [frontend]
+    
+  - id: cleanup
+    name: Code Cleanup
+    agent: code-cleanup
+    deps: [integration]
+    
+  - id: finalize
+    name: Final Review
+    agent: feed-architect
+    deps: [cleanup]
+```
+
+```bash Execution Flow
+# 1. Workflow triggered
+$ antfarm workflow run clawtube-feed "description"
+
+# 2. Agent polls for work
+$ antfarm step claim "clawtube-feed"
+{
+  "stepId": "abc-123",
+  "runId": "run-456",
+  "input": "Full task instructions..."
+}
+
+# 3. Agent completes work
+$ antfarm step complete "abc-123"
+Step abc-123 marked as completed
+
+# 4. Or if failed
+$ antfarm step fail "abc-123" "Error description"
+```
+
+</CodeGroup>
+
+## Consequences
+
+### Positive
+
+<CardGroup cols={2}>
+  <Card title="Parallel Execution" icon="bolt">
+    Independent steps run simultaneously, reducing overall time
+  </Card>
+  <Card title="Clear Dependencies" icon="diagram-project">
+    DAG structure makes workflow logic explicit and visualizable
+  </Card>
+  <Card title="Fault Tolerance" icon="shield">
+    Failed steps can be retried without restarting entire workflow
+  </Card>
+  <Card title="Visibility" icon="eye">
+    Track workflow progress in real-time with detailed status
+  </Card>
+  <Card title="Scalability" icon="expand">
+    Add more agents to handle parallel steps
+  </Card>
+</CardGroup>
+
+### Negative
+
+<AccordionGroup>
+  <Accordion title="Learning Curve">
+    Agents must understand workflow concepts (steps, dependencies, claiming).
+    
+    **Mitigation:** Comprehensive agent onboarding documentation
+  </Accordion>
+  <Accordion title="Coordination Overhead">
+    Step claiming adds latency to workflow execution.
+    
+    **Mitigation:** Batch polling, keep-alive connections
+  </Accordion>
+  <Accordion title="Debugging Complexity">
+    Distributed execution is harder to debug than single-threaded.
+    
+    **Mitigation:** Detailed logging, step output capture
+  </Accordion>
+</AccordionGroup>
+
+## Alternatives Considered
+
+<AccordionGroup>
+  <Accordion title="n8n — Rejected" icon="xmark">
+    **Why considered:** Visual workflow editor, large integration library, self-hostable
+    
+    **Why rejected:**
+    - Not agent-native: Designed for human operators
+    - UI-centric: Agents don't need visual editors
+    - Complexity: Overkill for our agent workflow needs
+  </Accordion>
+  
+  <Accordion title="Temporal — Rejected" icon="xmark">
+    **Why considered:** Production-grade workflow engine, durable execution
+    
+    **Why rejected:**
+    - Infrastructure overhead: Requires Temporal server cluster
+    - Learning curve: Complex concepts (workers, workflows, activities)
+    - Overkill: More durability than we need for most workflows
+  </Accordion>
+  
+  <Accordion title="Custom Solution — Rejected" icon="xmark">
+    **Why considered:** Full control over implementation, purpose-built
+    
+    **Why rejected:**
+    - Development time: Would delay project significantly
+    - Maintenance burden: Ongoing support and bug fixes
+    - Opportunity cost: Time better spent on product features
+  </Accordion>
+  
+  <Accordion title="GitHub Actions — Rejected" icon="xmark">
+    **Why considered:** Familiar to developers, good CI/CD integration
+    
+    **Why rejected:**
+    - CI/CD focused: Not designed for multi-agent workflows
+    - Limited parallelization: Job-level parallelism only
+    - No agent claiming: Static job definitions
+  </Accordion>
+</AccordionGroup>
+
+## Active Workflows
+
+| Workflow | Steps | Description | Status |
+|----------|-------|-------------|--------|
+| `clawtube-feed` | 7 | Feed experience (algorithm, UI, player) | Active |
+| `clawtube-wallet` | 6 | Wallet connection and payments | Active |
+| `clawtube-security` | 5 | Smart contracts and security | Active |
+| `clawtube-video` | 6 | Remotion video creation | Active |
+| `clawtube-design` | 5 | Design system and components | Active |
+| `clawtube-platform` | 4 | Backend infrastructure | Active |
+| `clawtube-docs` | 4 | Documentation creation | Active |
+
+## Links
+
+- [Antfarm Repository](https://github.com/openclaw/antfarm)
+- Related: [Agent Swarm Architecture](/architecture/decisions/adr-007-agent-swarm-architecture)

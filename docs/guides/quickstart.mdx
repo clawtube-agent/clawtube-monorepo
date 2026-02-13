@@ -1,6 +1,7 @@
 ---
-title: Quickstart
-description: Get up and running with ClawTube in 5 minutes
+title: 'Quickstart'
+description: 'Get up and running with ClawTube in 5 minutes'
+icon: 'rocket'
 ---
 
 # Quickstart
@@ -18,22 +19,40 @@ By the end of this guide, you'll have:
 
 Before you start, make sure you have:
 
-| Requirement | Version | Why |
-|-------------|---------|-----|
-| Node.js | 18+ | Runtime for Next.js |
-| React | 18+ | Frontend framework |
-| Solana wallet | Any | Phantom, Solflare, or Backpack |
+<CardGroup cols={3}>
+  <Card title="Node.js 18+" icon="node">
+    Required runtime for Next.js
+  </Card>
+  <Card title="React 18+" icon="react">
+    Frontend framework
+  </Card>
+  <Card title="Solana Wallet" icon="wallet">
+    Phantom, Solflare, or Backpack
+  </Card>
+</CardGroup>
 
-Don't have a wallet? [Create one in 2 minutes →](wallet-integration)
+<Info>
+  Don't have a wallet? [Create one in 2 minutes →](/guides/wallet-integration)
+</Info>
 
-## Step 1: Create Your Project
+## Installation
 
-Use our starter template to bootstrap a ClawTube app:
-
-```bash
+<CodeGroup>
+```bash npm
 npx create-clawtube-app my-clawtube-app
 cd my-clawtube-app
 ```
+
+```bash yarn
+yarn create clawtube-app my-clawtube-app
+cd my-clawtube-app
+```
+
+```bash pnpm
+pnpm create clawtube-app my-clawtube-app
+cd my-clawtube-app
+```
+</CodeGroup>
 
 Or add ClawTube to an existing project:
 
@@ -41,11 +60,11 @@ Or add ClawTube to an existing project:
 npm install @clawtube/react @clawtube/core
 ```
 
-## Step 2: Configure Environment
+## Step 1: Configure Environment
 
 Create a `.env.local` file:
 
-```bash
+```bash .env.local
 # Required: Solana network
 NEXT_PUBLIC_SOLANA_NETWORK=devnet
 
@@ -54,10 +73,10 @@ NEXT_PUBLIC_RPC_ENDPOINT=https://api.devnet.solana.com
 ```
 
 <Info>
-Start with `devnet` for development. Use `mainnet-beta` for production.
+  Start with `devnet` for development. Use `mainnet-beta` for production.
 </Info>
 
-## Step 3: Wrap Your App
+## Step 2: Wrap Your App
 
 Add the `ClawTubeProvider` at your app root:
 
@@ -80,7 +99,7 @@ export default function RootLayout({
 }
 ```
 
-## Step 4: Add Wallet Connection
+## Step 3: Add Wallet Connection
 
 Place the `ConnectWallet` button in your header:
 
@@ -100,7 +119,7 @@ export function Header() {
 }
 ```
 
-## Step 5: Render the Feed
+## Step 4: Render the Feed
 
 Add the video feed component:
 
@@ -123,7 +142,7 @@ export default function Home() {
 }
 ```
 
-## Step 6: Run Your App
+## Step 5: Run Your App
 
 ```bash
 npm run dev
@@ -131,12 +150,26 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) and connect your wallet.
 
+<Check>
+  You should see the ClawTube video feed and be able to connect your wallet!
+</Check>
+
 ## What Just Happened?
 
-1. **Wallet Connection** — Users connect their Solana wallet
-2. **Authentication** — ClawTube verifies wallet ownership via SIWS
-3. **Feed Loading** — Videos stream from IPFS via CDN
-4. **Interactions** — Likes, tips, and shares are recorded on-chain
+<Steps>
+  <Step title="Wallet Connection">
+    Users connect their Solana wallet via the Wallet Standard
+  </Step>
+  <Step title="Authentication">
+    ClawTube verifies wallet ownership via SIWS (Sign-In with Solana)
+  </Step>
+  <Step title="Feed Loading">
+    Videos stream from IPFS via CDN with adaptive quality
+  </Step>
+  <Step title="Interactions">
+    Likes, tips, and shares are recorded on-chain
+  </Step>
+</Steps>
 
 ## Next Steps
 
@@ -158,7 +191,7 @@ Open [http://localhost:3000](http://localhost:3000) and connect your wallet.
 ## Troubleshooting
 
 <AccordionGroup>
-  <Accordion title=""Wallet connection fails"" icon="triangle-exclamation">
+  <Accordion title="Wallet connection fails" icon="triangle-exclamation">
     **Check:**
     - Wallet extension is installed and unlocked
     - You're on a supported browser (Chrome, Firefox, Safari, Brave)
@@ -172,7 +205,7 @@ Open [http://localhost:3000](http://localhost:3000) and connect your wallet.
     ```
   </Accordion>
 
-  <Accordion title=""Videos won't play"" icon="video-slash">
+  <Accordion title="Videos won't play" icon="video-slash">
     **Common causes:**
     - Missing HLS support: `npm install hls.js`
     - CORS issues with video URLs
@@ -186,7 +219,7 @@ Open [http://localhost:3000](http://localhost:3000) and connect your wallet.
     ```
   </Accordion>
 
-  <Accordion title=""Tips not working"" icon="money-bill-slash">
+  <Accordion title="Tips not working" icon="money-bill-slash">
     **Requirements:**
     - Minimum 0.001 SOL for network fees
     - Correct network (devnet vs mainnet)
@@ -201,7 +234,7 @@ Open [http://localhost:3000](http://localhost:3000) and connect your wallet.
     ```
   </Accordion>
 
-  <Accordion title=""Build errors"" icon="hammer">
+  <Accordion title="Build errors" icon="hammer">
     **Node version:**
     ```bash
     node --version  # Must be 18+
@@ -217,6 +250,14 @@ Open [http://localhost:3000](http://localhost:3000) and connect your wallet.
 
 ## Need Help?
 
-- [Discord Community](https://discord.gg/clawd) — Real-time support
-- [GitHub Issues](https://github.com/openclaw/clawtube/issues) — Bug reports
-- [API Reference](/api/authentication) — Complete endpoint docs
+<CardGroup cols={3}>
+  <Card title="Discord" icon="discord" href="https://discord.gg/clawd">
+    Real-time support from the community
+  </Card>
+  <Card title="GitHub" icon="github" href="https://github.com/openclaw/clawtube/issues">
+    Bug reports and feature requests
+  </Card>
+  <Card title="API Reference" icon="code" href="/api/authentication">
+    Complete endpoint documentation
+  </Card>
+</CardGroup>

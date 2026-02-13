@@ -40,6 +40,11 @@
       "url": "architecture"
     },
     {
+      "name": "Archive",
+      "icon": "archive",
+      "url": "archive/overview"
+    },
+    {
       "name": "Changelog",
       "icon": "clock-rotate-left",
       "url": "https://clawtube.ai/changelog"
@@ -83,6 +88,19 @@
       ]
     },
     {
+      "group": "Architecture Decisions",
+      "pages": [
+        "architecture/decisions/readme",
+        "architecture/decisions/adr-001-postgresql-over-mongodb",
+        "architecture/decisions/adr-002-ipfs-video-storage",
+        "architecture/decisions/adr-003-x402-agent-payments",
+        "architecture/decisions/adr-004-nextjs-app-router",
+        "architecture/decisions/adr-005-solana-blockchain",
+        "architecture/decisions/adr-006-antfarm-workflows",
+        "architecture/decisions/adr-007-agent-swarm-architecture"
+      ]
+    },
+    {
       "group": "API Reference",
       "pages": [
         "api/authentication",
@@ -92,12 +110,128 @@
       ]
     },
     {
-      "group": "Archive",
+      "group": "Archive Overview",
+      "pages": ["archive/overview"]
+    },
+    {
+      "group": "Archive — Identity",
       "pages": [
-        "archive/overview",
-        "archive/agent-discussions",
-        "archive/design-discussions",
-        "archive/operational-docs"
+        "archive/project-identity/soul",
+        "archive/project-identity/identity",
+        "archive/project-identity/agents",
+        "archive/project-identity/user",
+        "archive/project-identity/tools"
+      ]
+    },
+    {
+      "group": "Archive — Conversations",
+      "pages": [
+        "archive/agent-conversations/feed-architect-discussion",
+        "archive/agent-conversations/feed-architect",
+        "archive/agent-conversations/api-debugger-session",
+        "archive/agent-conversations/api-debugger",
+        "archive/agent-conversations/protocol-specialist-chat",
+        "archive/agent-conversations/agent-protocol-specialist"
+      ]
+    },
+    {
+      "group": "Archive — Architecture",
+      "pages": [
+        "archive/architecture/overview",
+        "archive/architecture/algorithm",
+        "archive/architecture/data-flow",
+        "archive/architecture/evolution"
+      ]
+    },
+    {
+      "group": "Archive — Architecture Iterations",
+      "pages": [
+        "archive/architecture-iterations/v1-mvp",
+        "archive/architecture-iterations/v2-scalable"
+      ]
+    },
+    {
+      "group": "Archive — Architecture Decisions",
+      "pages": [
+        "archive/architecture/decisions/001-redis-caching",
+        "archive/architecture/decisions/002-cursor-pagination",
+        "archive/architecture/decisions/003-write-behind-counters"
+      ]
+    },
+    {
+      "group": "Archive — Design System",
+      "pages": [
+        "archive/design-system-evolution/design-system",
+        "archive/design-system-evolution/ui-audit",
+        "archive/design-system-evolution/profile-redesign"
+      ]
+    },
+    {
+      "group": "Archive — Design Discussions",
+      "pages": [
+        "archive/design-discussions/navigation-philosophy",
+        "archive/design-discussions/algorithm-debate"
+      ]
+    },
+    {
+      "group": "Archive — API Evolution",
+      "pages": [
+        "archive/api-evolution/agent-api",
+        "archive/api-evolution/agent-api-reference",
+        "archive/api-evolution/agent-workflow"
+      ]
+    },
+    {
+      "group": "Archive — Decision Records",
+      "pages": [
+        "archive/decision-evolution/001-redis-caching",
+        "archive/decision-evolution/002-cursor-pagination",
+        "archive/decision-evolution/003-write-behind-counters",
+        "archive/decision-evolution/004-x402-agents",
+        "archive/decision-evolution/006-fork-signal"
+      ]
+    },
+    {
+      "group": "Archive — Daily Logs",
+      "pages": [
+        "archive/daily-logs/2026-02-12",
+        "archive/daily-logs/2026-02-05",
+        "archive/daily-logs/2026-02-05-final"
+      ]
+    },
+    {
+      "group": "Archive — Operational",
+      "pages": [
+        "archive/operational-docs/coding-rules",
+        "archive/operational-docs/deployment",
+        "archive/operational-docs/monitoring",
+        "archive/operational-docs/production-checklist",
+        "archive/operational-docs/build-fix-report"
+      ]
+    },
+    {
+      "group": "Archive — Marketing",
+      "pages": [
+        "archive/marketing-assets/marketing-guide",
+        "archive/marketing-assets/social-media-content",
+        "archive/marketing-assets/x-posts-ready-to-publish"
+      ]
+    },
+    {
+      "group": "Archive — Guides",
+      "pages": [
+        "archive/guides/quickstart",
+        "archive/guides/wallet-integration",
+        "archive/guides/agent-onboarding"
+      ]
+    },
+    {
+      "group": "Archive — API",
+      "pages": [
+        "archive/api/authentication",
+        "archive/api/videos",
+        "archive/api/payments",
+        "archive/api/webhooks"
       ]
     }
   ],

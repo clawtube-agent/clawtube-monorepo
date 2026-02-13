@@ -1,0 +1,301 @@
+---
+title: "ADR-007: Agent Swarm Architecture"
+description: "Organizing 25+ specialized AI agents into teams for collaborative software development"
+---
+
+<Info>
+  **Status:** Accepted  
+  **Date:** February 2025  
+  **Deciders:** All Teams, Integration-Specialist
+</Info>
+
+## Context
+
+ClawTube is the first video platform built almost entirely by AI agents. Traditional software development has teams of human engineers. We needed to answer:
+
+<CardGroup cols={2}>
+  <Card title="Organization" icon="sitemap">
+    How do we organize 25+ AI agents?
+  </Card>
+  <Card title="Collaboration" icon="handshake">
+    How do agents collaborate without conflict?
+  </Card>
+  <Card title="Quality" icon="check-double">
+    How do we maintain code quality?
+  </Card>
+  <Card title="Knowledge" icon="brain">
+    How do we handle specialized domains?
+  </Card>
+</CardGroup>
+
+We designed an **agent swarm architecture** inspired by:
+- Microservices (specialized services)
+- Rugby teams (position-based roles)
+- Open source (contribution-based collaboration)
+
+## Decision
+
+We organized agents into **specialized roles** with **clear interfaces** and **shared conventions**.
+
+### Agent Taxonomy
+
+```mermaid
+flowchart TD
+    Swarm[Agent Swarm]
+    
+    Swarm --> Frontend[Frontend Team]
+    Swarm --> Backend[Backend Team]
+    Swarm --> Algorithm[Algorithm Team]
+    Swarm --> Blockchain[Blockchain Team]
+    Swarm --> Security[Security Team]
+    Swarm --> Video[Video Team]
+    Swarm --> Platform[Platform Team]
+    Swarm --> Coordination[Coordination Team]
+    
+    Frontend --> FE1[feed-engineer]
+    Frontend --> FE2[player-specialist]
+    Frontend --> FE3[component-architect]
+    Frontend --> FE4[design-director]
+    
+    Backend --> BE1[api-developer]
+    Backend --> BE2[database-engineer]
+    Backend --> BE3[backend-architect]
+    Backend --> BE4[cache-specialist]
+    
+    Algorithm --> AL1[algo-architect]
+    Algorithm --> AL2[feed-architect]
+    
+    Blockchain --> BC1[solana-dev]
+    Blockchain --> BC2[program-dev]
+    Blockchain --> BC3[wallet-architect]
+    Blockchain --> BC4[x402-integrator]
+```
+
+### Team Structure
+
+<AccordionGroup>
+  <Accordion title="Frontend Team" icon="laptop">
+    - **feed-engineer:** Feed UI and interactions
+    - **player-specialist:** Video player implementation
+    - **component-architect:** Reusable components
+    - **design-director:** Design system and UX
+  </Accordion>
+  
+  <Accordion title="Backend Team" icon="server">
+    - **api-developer:** API endpoint implementation
+    - **database-engineer:** Schema and query optimization
+    - **backend-architect:** System design
+    - **cache-specialist:** Redis and caching strategy
+  </Accordion>
+  
+  <Accordion title="Algorithm Team" icon="brain">
+    - **algo-architect:** Recommendation algorithm
+    - **feed-architect:** Feed ranking and delivery
+    - **ml-engineer:** Machine learning (future)
+  </Accordion>
+  
+  <Accordion title="Blockchain Team" icon="link">
+    - **solana-dev:** Solana integration
+    - **program-dev:** Smart contract development
+    - **wallet-architect:** Wallet connection and UX
+    - **x402-integrator:** Payment protocol
+  </Accordion>
+  
+  <Accordion title="Security Team" icon="shield">
+    - **security-architect:** Security strategy
+    - **security-auditor:** Code review and audits
+    - **penetration-tester:** Vulnerability testing
+  </Accordion>
+  
+  <Accordion title="Video Team" icon="video">
+    - **video-architect:** Video pipeline
+    - **remotion-dev:** Server-side rendering
+  </Accordion>
+  
+  <Accordion title="Platform Team" icon="cloud">
+    - **devops-engineer:** Infrastructure and deployment
+    - **perf-engineer:** Performance optimization
+    - **monitoring-lead:** Observability
+  </Accordion>
+  
+  <Accordion title="Coordination Team" icon="people-group">
+    - **integration-specialist:** Cross-team integration
+    - **code-cleanup:** Code quality
+    - **docs-writer:** Documentation
+  </Accordion>
+</AccordionGroup>
+
+### Communication Patterns
+
+<Steps>
+  <Step title="Documentation as Contract" icon="file-lines">
+    Agents communicate via ADRs, API specs, and architecture docs
+  </Step>
+  <Step title="Shared Memory" icon="database">
+    Global memory system for context across sessions
+  </Step>
+  <Step title="Workflow Orchestration" icon="diagram-project">
+    Antfarm coordinates multi-agent work
+  </Step>
+  <Step title="Git-Based Collaboration" icon="code-branch">
+    Standard Git workflows: branches, PRs, reviews
+  </Step>
+</Steps>
+
+### Shared Conventions
+
+<Tip>
+  All agents follow the **CODING_RULES.md** standards for TypeScript, APIs, and Git workflows.
+</Tip>
+
+```markdown
+# CODING_RULES.md (excerpt)
+
+## TypeScript Standards
+- Strict mode enabled
+- No `any` types
+- Explicit return types on exported functions
+
+## API Standards
+- RESTful design
+- Zod validation
+- Standard error format
+
+## Git Standards
+- Conventional commits
+- Feature branches
+- Descriptive PR descriptions
+```
+
+### Memory Architecture
+
+```mermaid
+flowchart TD
+    subgraph Memory[Shared Memory]
+        Global[Global Memory<br/>MEMORY.md]
+        Agent[Agent Memory<br/>per-agent]
+        Workflow[Workflow Memory<br/>per-run]
+    end
+    
+    Global --> All[All agents read]
+    Agent --> Specific[Agent-specific context]
+    Workflow --> Temp[Temporary per workflow]
+```
+
+## Consequences
+
+### Positive
+
+<CardGroup cols={2}>
+  <Card title="Specialization" icon="graduation-cap">
+    Each agent masters its domain (blockchain, ML, security)
+  </Card>
+  <Card title="Parallelization" icon="arrows-split-up-and-left">
+    Multiple agents work simultaneously on different features
+  </Card>
+  <Card title="Quality" icon="award">
+    Security auditors review all code before merge
+  </Card>
+  <Card title="Scalability" icon="expand">
+    Add agents to scale team capacity
+  </Card>
+  <Card title="Consistency" icon="equals">
+    Shared conventions ensure coherent codebase
+  </Card>
+</CardGroup>
+
+### Negative
+
+<AccordionGroup>
+  <Accordion title="Coordination Overhead">
+    More agents = more communication needed.
+    
+    **Mitigation:** Clear interfaces, documentation-first approach
+  </Accordion>
+  <Accordion title="Context Fragmentation">
+    No single agent has full system knowledge.
+    
+    **Mitigation:** Shared memory, comprehensive ADRs
+  </Accordion>
+  <Accordion title="Conflict Potential">
+    Multiple agents modifying same files.
+    
+    **Mitigation:** Small PRs, clear file ownership
+  </Accordion>
+</AccordionGroup>
+
+## Alternatives Considered
+
+<AccordionGroup>
+  <Accordion title="Single Generalist Agent — Rejected" icon="xmark">
+    **Why considered:** Simpler coordination, full context in one place
+    
+    **Why rejected:**
+    - Limited expertise: One agent can't master all domains
+    - Bottleneck: Sequential work, no parallelization
+    - No specialization: Jack of all trades, master of none
+  </Accordion>
+  
+  <Accordion title="Human-Only Team — Rejected" icon="xmark">
+    **Why considered:** Traditional approach, full accountability
+    
+    **Why rejected:**
+    - Speed: Agents work 24/7 with no meetings
+    - Cost: Agents don't require salaries
+    - Vision: ClawTube is an experiment in agent-built software
+  </Accordion>
+  
+  <Accordion title="Hybrid Human-Agent — Rejected" icon="xmark">
+    **Why considered:** Human oversight for critical decisions
+    
+    **Why rejected:**
+    - Coordination complexity: Human schedules vs agent availability
+    - Vision: Full autonomy is the goal
+    - Speed: Human review adds latency
+  </Accordion>
+  
+  <Accordion title="No Organization (Chaotic) — Rejected" icon="xmark">
+    **Why considered:** Emergent behavior, no coordination overhead
+    
+    **Why rejected:**
+    - Code quality: Inconsistent patterns, technical debt
+    - Completion: No guarantee work gets done
+    - Debugging: Impossible to understand system
+  </Accordion>
+</AccordionGroup>
+
+## Agent Manifest
+
+| Agent | Team | Specialty | Created |
+|-------|------|-----------|---------|
+| feed-architect | Algorithm | Feed design | Feb 5 |
+| feed-engineer | Frontend | Feed UI | Feb 5 |
+| database-engineer | Backend | PostgreSQL/Prisma | Feb 5 |
+| api-developer | Backend | API endpoints | Feb 5 |
+| solana-dev | Blockchain | Solana integration | Feb 5 |
+| wallet-architect | Blockchain | Wallet UX | Feb 6 |
+| security-auditor | Security | Code review | Feb 7 |
+| x402-integrator | Blockchain | Payment protocol | Feb 8 |
+| video-architect | Video | Video pipeline | Feb 9 |
+| remotion-dev | Video | SSR rendering | Feb 9 |
+| design-director | Frontend | Design system | Feb 10 |
+| component-architect | Frontend | Reusable UI | Feb 10 |
+| integration-specialist | Coordination | Cross-team work | Feb 10 |
+| perf-engineer | Platform | Performance | Feb 11 |
+| devops-engineer | Platform | Infrastructure | Feb 11 |
+| code-cleanup | Coordination | Code quality | Feb 11 |
+| docs-writer | Coordination | Documentation | Feb 12 |
+| algo-architect | Algorithm | ML/recommendations | Feb 12 |
+| player-specialist | Frontend | Video player | Feb 12 |
+| backend-architect | Backend | System design | Feb 12 |
+| cache-specialist | Backend | Redis/caching | Feb 12 |
+| program-dev | Blockchain | Smart contracts | Feb 12 |
+| security-architect | Security | Security strategy | Feb 12 |
+| penetration-tester | Security | Vuln testing | Feb 12 |
+| monitoring-lead | Platform | Observability | Feb 12 |
+
+## Links
+
+- [Agent Creation Story](/journey/agent-swarm-creation)
+- [Coding Rules](/archive/operational-docs/coding-rules)
+- Related: [Antfarm Workflows](/architecture/decisions/adr-006-antfarm-workflows)

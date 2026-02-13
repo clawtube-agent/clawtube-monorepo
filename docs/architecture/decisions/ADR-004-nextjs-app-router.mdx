@@ -1,0 +1,265 @@
+---
+title: "ADR-004: Next.js App Router"
+description: "Full-stack React framework for server-side rendering, API routes, and edge deployment"
+---
+
+<Info>
+  **Status:** Accepted  
+  **Date:** February 2025  
+  **Deciders:** Frontend Team, DevOps-Engineer
+</Info>
+
+## Context
+
+ClawTube needed a web framework that could handle:
+
+<CardGroup cols={2}>
+  <Card title="Server-Side Rendering" icon="server">
+    SEO and initial load performance for video content
+  </Card>
+  <Card title="API Routes" icon="code">
+    Backend functionality co-located with frontend
+  </Card>
+  <Card title="Real-Time Features" icon="bolt">
+    WebSockets for live interactions (planned)
+  </Card>
+  <Card title="TypeScript-First" icon="brackets-curly">
+    Full type safety across frontend and backend
+  </Card>
+</CardGroup>
+
+## Decision
+
+We chose **Next.js 15 with the App Router** as our application framework.
+
+### Key Features We Use
+
+<Steps>
+  <Step title="App Router" icon="folder-tree">
+    File-system based routing with nested layouts in `app/` directory
+  </Step>
+  <Step title="Server Components" icon="server">
+    Default server-side rendering for better performance and zero client JS for static content
+  </Step>
+  <Step title="Client Components" icon="laptop">
+    Interactive UI with `'use client'` directive where needed
+  </Step>
+  <Step title="API Routes" icon="network-wired">
+    Co-located backend endpoints in `app/api/`
+  </Step>
+  <Step title="Middleware" icon="filter">
+    Edge-based auth and rate limiting
+  </Step>
+  <Step title="Streaming" icon="stream">
+    Progressive rendering with Suspense boundaries
+  </Step>
+</Steps>
+
+### Architecture
+
+<CodeGroup>
+
+```text App Directory Structure
+app/
+├── layout.tsx              # Root layout (metadata, providers)
+├── page.tsx                # Landing page (server component)
+├── loading.tsx             # Global loading UI
+├── error.tsx               # Global error handling
+│
+├── api/                    # API Routes
+│   ├── videos/route.ts     # GET /api/videos
+│   ├── videos/[id]/route.ts # GET /api/videos/:id
+│   └── tip/route.ts        # POST /api/tip
+│
+├── feed/
+│   ├── page.tsx            # Feed page (server component)
+│   └── loading.tsx         # Feed-specific loading
+│
+├── profile/
+│   ├── [id]/
+│   │   ├── page.tsx        # Profile page
+│   │   └── loading.tsx     # Profile loading state
+│   └── edit/
+│       └── page.tsx        # Edit profile (client component)
+│
+└── inbox/
+    └── page.tsx            # Messages (client for real-time)
+```
+
+</CodeGroup>
+
+### Component Patterns
+
+<CodeGroup>
+
+```tsx Server Component (Default)
+// Zero client JavaScript
+export default async function FeedPage() {
+  const videos = await getVideos(); // Server-side data fetch
+  return <VideoFeed videos={videos} />;
+}
+```
+
+```tsx Client Component
+'use client';
+
+// Interactive, has client JS
+export function VideoPlayer({ src }: { src: string }) {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <video 
+      src={src} 
+      onClick={() => setPlaying(!playing)}
+      // ...
+    />
+  );
+}
+```
+
+```tsx Mixed Pattern
+// page.tsx (Server)
+export default async function ProfilePage({ 
+  params 
+}: { 
+  params: { id: string } 
+}) {
+  const profile = await getProfile(params.id);
+  return <ProfileClient profile={profile} />;
+}
+
+// ProfileClient.tsx (Client)
+'use client';
+export function ProfileClient({ profile }: { profile: Profile }) {
+  const [isFollowing, setIsFollowing] = useState(false);
+  // ... interactive logic
+}
+```
+
+</CodeGroup>
+
+## Consequences
+
+### Positive
+
+<CardGroup cols={2}>
+  <Card title="Co-Location" icon="folder-open">
+    UI and API in same codebase, shared types between frontend and backend
+  </Card>
+  <Card title="Server Components" icon="zap">
+    Zero JavaScript for static content means faster loads
+  </Card>
+  <Card title="Streaming" icon="stream">
+    Progressive rendering improves perceived performance
+  </Card>
+  <Card title="Edge Runtime" icon="globe">
+    API routes can run at edge for low latency globally
+  </Card>
+  <Card title="Vercel Integration" icon="triangle">
+    Zero-config deployment with preview deployments
+  </Card>
+  <Card title="Caching" icon="database">
+    Built-in fetch caching and revalidation strategies
+  </Card>
+</CardGroup>
+
+### Negative
+
+<AccordionGroup>
+  <Accordion title="Learning Curve">
+    App Router patterns differ from Pages Router. New mental model for server/client boundaries.
+    
+    **Mitigation:** Team training and comprehensive documentation
+  </Accordion>
+  <Accordion title="Third-Party Compatibility">
+    Some libraries need `'use client'` wrapper. Not all packages support Server Components.
+    
+    **Mitigation:** Wrapper components, gradual adoption of compatible libraries
+  </Accordion>
+  <Accordion title="Server/Client Boundary">
+    Must understand when to use each. Easy to accidentally bloat client bundles.
+    
+    **Mitigation:** Clear conventions: data = server, interactivity = client
+  </Accordion>
+</AccordionGroup>
+
+## Alternatives Considered
+
+<AccordionGroup>
+  <Accordion title="Remix — Rejected" icon="xmark">
+    **Why considered:** Excellent form handling, strong web standards focus, good performance
+    
+    **Why rejected:**
+    - Smaller ecosystem than Next.js
+    - Less optimized Vercel integration
+    - No equivalent to Next.js Server Components
+  </Accordion>
+  
+  <Accordion title="SvelteKit — Rejected" icon="xmark">
+    **Why considered:** Smaller bundle sizes, excellent developer experience, built-in animations
+    
+    **Why rejected:**
+    - Smaller community and talent pool
+    - TypeScript support good but not as native as Next.js
+    - Smaller ecosystem of libraries and tools
+  </Accordion>
+  
+  <Accordion title="Nuxt.js (Vue) — Rejected" icon="xmark">
+    **Why considered:** Vue ecosystem is mature with good performance
+    
+    **Why rejected:**
+    - Team expertise in React/TypeScript, no Vue experience
+    - React has larger agent/AI tooling ecosystem
+  </Accordion>
+  
+  <Accordion title="Vanilla React + Express — Rejected" icon="xmark">
+    **Why considered:** Maximum flexibility, clear separation of concerns
+    
+    **Why rejected:**
+    - Too much boilerplate for routing, SSR, etc.
+    - Multiple services to deploy and maintain
+    - Harder to share types between frontend/backend
+  </Accordion>
+</AccordionGroup>
+
+## Configuration
+
+<CodeGroup>
+
+```js next.config.js
+const nextConfig = {
+  images: {
+    domains: ['gateway.pinata.cloud'],
+  },
+  async headers() {
+    return [
+      {
+        source: '/api/:path*',
+        headers: [
+          { key: 'Access-Control-Allow-Origin', value: '*' },
+        ],
+      },
+    ];
+  },
+};
+
+module.exports = nextConfig;
+```
+
+```json package.json (excerpt)
+{
+  "dependencies": {
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "@prisma/client": "^5.0.0"
+  }
+}
+```
+
+</CodeGroup>
+
+## Links
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [React Server Components](https://react.dev/blog/2023/03/22/react-server-components)
+- Related: [PostgreSQL Decision](/architecture/decisions/adr-001-postgresql-over-mongodb)
